@@ -32,7 +32,8 @@ if (!isset($_POST['_action_'])) {
 
         if (password_verify($password, $row['lozinka'])) {
 
-            $_SESSION['korisnik']['valid'] = 'true';
+            if($row['suspendiran'] == 0) {
+                $_SESSION['korisnik']['valid'] = 'true';
 			$_SESSION['korisnik']['id'] = $row['id'];
 			$_SESSION['korisnik']['ime'] = $row['ime'];
 			$_SESSION['korisnik']['prezime'] = $row['prezime'];
@@ -43,6 +44,11 @@ if (!isset($_POST['_action_'])) {
 
             header("Location: index.php?menu=1");
             exit;
+            }
+            else {
+            unset($_SESSION['korisnik']);
+            echo '<p>Korisnik je trenutno suspendiran.</p>';
+            }
 
         } else {
             unset($_SESSION['korisnik']);
@@ -50,7 +56,7 @@ if (!isset($_POST['_action_'])) {
         }
 
     } else {
-          unset($_SESSION['korisnik']);
+        unset($_SESSION['korisnik']);
         echo '<p>Korisnik s ovim korisničkim imenom ili email-om ne postoji.</p>';
     }
 }

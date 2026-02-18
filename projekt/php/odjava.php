@@ -3,7 +3,7 @@
     define('__APP__', TRUE);
 
 	# Start session
-	session_start();
+	session_destroy();
 	
 	
 	unset($_POST);

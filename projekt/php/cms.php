@@ -250,13 +250,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['entity'], $_POST['act
 
     if ($entity === 'korisnik') {
         $korisnicko_ime = mysqli_real_escape_string($MySQL, $_POST['korisnicko_ime'] ?? '');
+        $ime            = mysqli_real_escape_string($MySQL, $_POST['ime'] ?? '');
+        $prezime         = mysqli_real_escape_string($MySQL, $_POST['prezime'] ?? '');
+        $email           = mysqli_real_escape_string($MySQL, $_POST['email'] ?? '');
+        $drzava_id       = (int)($_POST['drzava_id'] ?? 0);
+        $grad            = mysqli_real_escape_string($MySQL, $_POST['grad'] ?? '');
+        $ulica           = mysqli_real_escape_string($MySQL, $_POST['ulica'] ?? '');
+        $datum_rodenja  = trim($_POST['datum_rodenja'] ?? '');
+        
+        if (($action === 'deactivate' || $action === 'activate') && $id) {
 
-        $aktivan = isset($_POST['aktivan']) ? 1 : 0;
+        $aktivanNovo =  $action === 'deactivate' ? 1 : 0;
+
+        mysqli_query($MySQL, "
+            UPDATE korisnik
+            SET suspendiran = $aktivanNovo
+            WHERE id = $id
+        ");
+    }
 
         if ($action === 'edit' && $id) {
+            $aktivan = isset($_POST['aktivan']) ? 1 : 0;
             mysqli_query($MySQL, "
                 UPDATE korisnik
-                SET korisnicko_ime='$korisnicko_ime', aktivan=$aktivan
+                SET korisnicko_ime ='$korisnicko_ime',
+                ime = '$ime',
+                prezime = '$prezime',
+                email = '$email',
+                drzava_id = $drzava_id,
+                grad = '$grad',
+                ulica = '$ulica',
+                datum_rodenja = '$datum_rodenja'
                 WHERE id=$id
             ");
         }
@@ -727,7 +751,7 @@ while ($r = mysqli_fetch_assoc($res)) {
                     <input type="text" name="ulica" value="'.htmlspecialchars($row['ulica'] ?? '').'">
 
                     <label>Datum rođenja</label>
-                    <input type="date" name="datum_rodjenja" value="'.htmlspecialchars($dateVal).'"> ';
+                    <input type="date" name="datum_rodenja" value="'.htmlspecialchars($dateVal).'"> ';
 
                     if (
                     (int)$row['admin_rola']  !==1 &&
