@@ -1,0 +1,9 @@
+github:
+https://github.com/frafael-02/ntwp-projekt/tree/main/projekt
+video za projekt <video> element je bio prevelik, uploadao sam na onedrive (staviti u video folder unutar projekta):
+https://tvzhr-my.sharepoint.com/:v:/g/personal/frafael_tvz_hr/IQAPfC8LTig-RZ50KtBwMJEKAVWJ2ReTbP4h-fm1a5Jv-EI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&email=alen.simec%40tvz.hr&e=zSvYte
+
+baza je exportana u baza.sql
+
+demo youtube video:
+https://www.youtube.com/watch?v=8joaLAAvyEc
