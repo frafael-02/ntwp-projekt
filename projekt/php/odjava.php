@@ -1,14 +1,12 @@
 <?php
-	# Stop Hacking attempt
+
     define('__APP__', TRUE);
 
-	# Start session
-	session_destroy();
-	
+	session_start();
 	
 	unset($_POST);
 	unset($_SESSION['korisnik']);
-
+	unset($_SESSION['korisnik']['valid']);
 	
 	header("Location: ../index.php?menu=1");
 	exit;
